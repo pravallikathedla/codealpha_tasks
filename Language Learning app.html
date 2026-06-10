@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Language Learning App</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1,h2{
+    text-align:center;
+}
+
+.card{
+    border:2px solid #ddd;
+    padding:20px;
+    border-radius:10px;
+    margin:20px 0;
+    text-align:center;
+}
+
+button{
+    padding:10px 15px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    background:#007bff;
+    color:white;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.category{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+#translation,
+#pronunciation{
+    display:none;
+    color:green;
+    font-weight:bold;
+}
+
+.quiz{
+    margin-top:30px;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.option{
+    display:block;
+    margin:10px 0;
+    padding:10px;
+    background:#eee;
+    cursor:pointer;
+    border-radius:5px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Language Learning App</h1>
+
+<div class="category">
+    <h3>Category: Vocabulary</h3>
+</div>
+
+<div class="card">
+    <h2 id="word"></h2>
+
+    <p id="translation"></p>
+    <p id="pronunciation"></p>
+
+    <button onclick="showDetails()">
+        Show Translation
+    </button>
+
+    <button onclick="nextWord()">
+        Next Word
+    </button>
+</div>
+
+<div class="quiz">
+    <h2>Quiz</h2>
+
+    <p id="quizQuestion"></p>
+
+    <div id="options"></div>
+
+    <p><strong>Score:</strong>
+        <span id="score">0</span>
+    </p>
+</div>
+
+</div>
+
+<script>
+
+const lessons = [
+{
+word:"Hello",
+translation:"Hola",
+pronunciation:"Ho-la"
+},
+{
+word:"Thank You",
+translation:"Gracias",
+pronunciation:"Gra-see-as"
+},
+{
+word:"Friend",
+translation:"Amigo",
+pronunciation:"Ah-mee-go"
+},
+{
+word:"Water",
+translation:"Agua",
+pronunciation:"Ah-gwa"
+},
+{
+word:"Good Morning",
+translation:"Buenos Días",
+pronunciation:"Bwen-os Dee-as"
+}
+];
+
+let currentWord = 0;
+
+function displayWord(){
+
+document.getElementById("word").innerText =
+lessons[currentWord].word;
+
+document.getElementById("translation").innerText =
+"Translation: " + lessons[currentWord].translation;
+
+document.getElementById("pronunciation").innerText =
+"Pronunciation: " + lessons[currentWord].pronunciation;
+
+document.getElementById("translation").style.display="none";
+document.getElementById("pronunciation").style.display="none";
+}
+
+function showDetails(){
+
+document.getElementById("translation").style.display="block";
+
+document.getElementById("pronunciation").style.display="block";
+}
+
+function nextWord(){
+
+currentWord =
+(currentWord + 1) % lessons.length;
+
+displayWord();
+}
+
+displayWord();
+
+const quizData = [
+{
+question:"What is the translation of Hello?",
+options:["Hola","Agua","Amigo"],
+answer:"Hola"
+},
+{
+question:"What does Amigo mean?",
+options:["Friend","Water","Morning"],
+answer:"Friend"
+},
+{
+question:"What is the translation of Water?",
+options:["Gracias","Agua","Hola"],
+answer:"Agua"
+}
+];
+
+let currentQuiz = 0;
+let score = 0;
+
+function loadQuiz(){
+
+let q = quizData[currentQuiz];
+
+document.getElementById("quizQuestion")
+.innerText = q.question;
+
+let optionsHTML = "";
+
+q.options.forEach(option => {
+
+optionsHTML +=
+`<div class="option"
+onclick="checkAnswer('${option}')">
+${option}
+</div>`;
+});
+
+document.getElementById("options")
+.innerHTML = optionsHTML;
+}
+
+function checkAnswer(selected){
+
+if(selected === quizData[currentQuiz].answer){
+score++;
+document.getElementById("score")
+.innerText = score;
+}
+
+currentQuiz++;
+
+if(currentQuiz < quizData.length){
+loadQuiz();
+}
+else{
+document.getElementById("quizQuestion")
+.innerText = "Quiz Completed!";
+document.getElementById("options")
+.innerHTML = "";
+}
+}
+
+loadQuiz();
+
+</script>
+
+</body>
+</html>

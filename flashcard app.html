@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcard Quiz App</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        width: 500px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    .card {
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        margin: 20px 0;
+        min-height: 120px;
+    }
+
+    button {
+        padding: 10px 15px;
+        margin: 5px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background: #007bff;
+        color: white;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 8px;
+        margin: 5px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    .actions {
+        text-align: center;
+    }
+
+    .form-section {
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Flashcard Quiz App</h2>
+
+    <div class="card">
+        <h3 id="question"></h3>
+        <p id="answer" style="display:none;"></p>
+    </div>
+
+    <div class="actions">
+        <button onclick="showAnswer()">Show Answer</button>
+        <button onclick="prevCard()">Previous</button>
+        <button onclick="nextCard()">Next</button>
+        <button onclick="editCard()">Edit</button>
+        <button onclick="deleteCard()">Delete</button>
+    </div>
+
+    <div class="form-section">
+        <h3>Add New Flashcard</h3>
+
+        <input type="text" id="newQuestion" placeholder="Enter Question">
+        <textarea id="newAnswer" placeholder="Enter Answer"></textarea>
+
+        <button onclick="addCard()">Add Flashcard</button>
+    </div>
+</div>
+
+<script>
+let flashcards = [
+    {
+        question: "What is HTML?",
+        answer: "HTML stands for HyperText Markup Language."
+    },
+    {
+        question: "What is CSS?",
+        answer: "CSS is used for styling web pages."
+    },
+    {
+        question: "What is JavaScript?",
+        answer: "JavaScript adds interactivity to web pages."
+    }
+];
+
+let currentIndex = 0;
+
+function displayCard() {
+    document.getElementById("question").innerText =
+        flashcards[currentIndex].question;
+
+    document.getElementById("answer").innerText =
+        flashcards[currentIndex].answer;
+
+    document.getElementById("answer").style.display = "none";
+}
+
+function showAnswer() {
+    document.getElementById("answer").style.display = "block";
+}
+
+function nextCard() {
+    if (flashcards.length === 0) return;
+
+    currentIndex = (currentIndex + 1) % flashcards.length;
+    displayCard();
+}
+
+function prevCard() {
+    if (flashcards.length === 0) return;
+
+    currentIndex =
+        (currentIndex - 1 + flashcards.length) % flashcards.length;
+
+    displayCard();
+}
+
+function addCard() {
+    let q = document.getElementById("newQuestion").value;
+    let a = document.getElementById("newAnswer").value;
+
+    if (q === "" || a === "") {
+        alert("Please enter both question and answer.");
+        return;
+    }
+
+    flashcards.push({
+        question: q,
+        answer: a
+    });
+
+    document.getElementById("newQuestion").value = "";
+    document.getElementById("newAnswer").value = "";
+
+    alert("Flashcard Added!");
+}
+
+function editCard() {
+    let newQ = prompt(
+        "Edit Question:",
+        flashcards[currentIndex].question
+    );
+
+    let newA = prompt(
+        "Edit Answer:",
+        flashcards[currentIndex].answer
+    );
+
+    if (newQ && newA) {
+        flashcards[currentIndex].question = newQ;
+        flashcards[currentIndex].answer = newA;
+        displayCard();
+    }
+}
+
+function deleteCard() {
+    if (flashcards.length === 0) return;
+
+    flashcards.splice(currentIndex, 1);
+
+    if (flashcards.length === 0) {
+        document.getElementById("question").innerText =
+            "No Flashcards Available";
+        document.getElementById("answer").innerText = "";
+        return;
+    }
+
+    currentIndex = 0;
+    displayCard();
+}
+
+displayCard();
+</script>
+
+</body>
+</html>
